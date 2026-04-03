@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERD — Where Architecture Meets Nature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #F4F1EB;
+  --cream-dark: #EBE7DF;
+  --olive: #283829;
+  --olive-mid: #374F38;
+  --sage: #9BAD8E;
+  --sage-light: #C4D1BA;
+  --ink: #181816;
+  --ink-60: rgba(24,24,22,0.6);
+  --ink-30: rgba(24,24,22,0.3);
+  --ink-12: rgba(24,24,22,0.12);
+  --white: #FFFFFF;
+  --white-08: rgba(255,255,255,0.08);
+  --white-14: rgba(255,255,255,0.14);
+  --white-25: rgba(255,255,255,0.25);
+  --white-50: rgba(255,255,255,0.5);
+  --white-70: rgba(255,255,255,0.7);
+  --font-d: 'Cormorant Garamond', Georgia, serif;
+  --font-b: 'DM Sans', sans-serif;
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-full: 999px;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-b);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background-image: var(--noise);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+}
+
+img { display:block; max-width:100%; }
+a { text-decoration:none; color:inherit; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--sage); border-radius:4px; }
+
+/* ─── NAV ─── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 28px 56px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  transition: all 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+#nav.scrolled {
+  padding: 16px 56px;
+  background: rgba(24,24,22,0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--white-08);
+}
+
+.nav-logo {
+  font-family: var(--font-d);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  justify-self: start;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  justify-self: center;
+}
+
+.nav-links a {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-70);
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-btn {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  border: 1px solid var(--white-25);
+  padding: 11px 26px;
+  border-radius: var(--r-full);
+  transition: all 0.3s;
+  cursor: pointer;
+  background: transparent;
+  justify-self: end;
+}
+.nav-btn:hover {
+  background: var(--white-14);
+  border-color: var(--white-50);
+}
+
+/* ─── HAMBURGER ─── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  justify-self: end;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(24,24,22,0.97);
+  backdrop-filter: blur(24px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-d);
+  font-size: 36px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  transition: color 0.25s;
+}
+.mobile-menu a:hover { color: var(--sage-light); }
+.mobile-menu .m-cta {
+  font-family: var(--font-b);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: #4A7C4E;
+  border: none;
+  padding: 16px 44px;
+  border-radius: var(--r-full);
+  margin-top: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.mobile-menu .m-cta:hover { background: #5d9962; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #0c0d0b;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(24,24,22,0.48) 0%,
+    rgba(24,24,22,0.05) 40%,
+    rgba(24,24,22,0.82) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 56px 72px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.3s ease forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+
+.hero-h1 {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(44px, 5.5vw, 88px);
+  line-height: 1.05;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 32px rgba(24,24,22,0.5);
+  opacity: 0;
+  animation: fadeUp 0.9s 0.5s ease forwards;
+}
+
+.hero-h1-plain {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(44px, 5.5vw, 88px);
+  line-height: 1.05;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 32px rgba(24,24,22,0.5);
+  opacity: 0;
+  animation: fadeUp 0.9s 0.65s ease forwards;
+}
+
+.hero-desc {
+  font-size: clamp(13px, 1.4vw, 15px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--white-70);
+  max-width: 400px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s ease forwards;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.95s ease forwards;
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #4A7C4E;
+  color: var(--white);
+  font-family: var(--font-b);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: var(--r-full);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-cta:hover { background: #5d9962; transform: translateY(-1px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--white-70);
+  font-family: var(--font-b);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--white-25);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-outline:hover { color: var(--white); border-color: var(--white-50); background: var(--white-08); }
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  right: 56px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.4s ease forwards;
+}
+.hero-scroll-hint span {
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--white-50);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.scroll-bar {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--white-50), transparent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+/* ─── ABOUT ─── */
+.about {
+  background:
+    radial-gradient(ellipse 70% 60% at 90% 10%, rgba(168,184,154,0.13) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 5% 95%, rgba(168,184,154,0.08) 0%, transparent 60%),
+    #F0EDE5;
+  padding: 120px 56px;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-img-col {
+  position: relative;
+}
+
+.about-img-frame {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  position: relative;
+}
+
+.about-img-frame img {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.about-img-frame:hover img { transform: scale(1.03); }
+
+.about-floater {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: var(--olive);
+  color: var(--white);
+  padding: 28px 32px;
+  border-radius: var(--r-lg);
+  min-width: 180px;
+}
+.about-floater-num {
+  font-family: var(--font-d);
+  font-size: 44px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.about-floater-label {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+  line-height: 1.5;
+}
+
+.about-text-col {}
+
+.label-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 22px;
+}
+.label-tag::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--sage);
+  flex-shrink: 0;
+}
+
+.section-h2 {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(34px, 3.5vw, 50px);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.section-p {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-60);
+  margin-bottom: 44px;
+  max-width: 460px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 40px;
+  padding-top: 36px;
+  border-top: 1px solid var(--ink-12);
+}
+
+.stat-item {}
+.stat-num {
+  font-family: var(--font-d);
+  font-size: 44px;
+  font-weight: 300;
+  color: var(--olive);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-30);
+}
+
+/* ─── SCENARIOS ─── */
+.scenarios {
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 80%, rgba(55,79,56,0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 85% 20%, rgba(40,56,41,0.4) 0%, transparent 60%),
+    #161815;
+  padding: 120px 56px;
+}
+
+.scenarios-head {
+  max-width: 1200px;
+  margin: 0 auto 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.section-h2-light {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(34px, 3.5vw, 50px);
+  line-height: 1.15;
+  color: var(--white);
+}
+
+.scenarios-sub {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--white-50);
+  max-width: 320px;
+  text-align: right;
+}
+
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sc-card {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  height: 520px;
+  transition: transform 0.6s cubic-bezier(.4,0,.2,1), box-shadow 0.6s ease, outline-color 0.6s ease;
+  outline: 2px solid transparent;
+  outline-offset: 0px;
+}
+.sc-card:hover {
+  transform: translateY(-6px);
+  outline-color: rgba(255,255,255,0.28);
+  box-shadow: 0 0 40px rgba(255,255,255,0.05), 0 20px 56px rgba(24,24,22,0.45);
+}
+
+.sc-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+  filter: brightness(0.7);
+}
+.sc-card:hover .sc-card-bg { transform: scale(1.05); filter: brightness(0.55); }
+
+.sc-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24,24,22,0.92) 0%, rgba(24,24,22,0.3) 55%, transparent 100%);
+}
+
+.sc-card-glass {
+  position: absolute;
+  top: 24px; left: 24px;
+  background: var(--white-08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--white-14);
+  border-radius: var(--r-full);
+  padding: 8px 18px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-70);
+}
+
+.sc-card-body {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 32px 28px 28px;
+}
+
+.sc-scenario {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 10px;
+}
+
+.sc-title {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 26px;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.sc-desc {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--white-50);
+  margin-bottom: 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.sc-card:hover .sc-desc {
+  max-height: 120px;
+  opacity: 1;
+}
+
+.sc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white-70);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.25s, gap 0.3s;
+  padding: 0;
+}
+.sc-cta::after { content:'→'; font-size:14px; transition: transform 0.3s; }
+.sc-card:hover .sc-cta { color: var(--white); }
+.sc-card:hover .sc-cta::after { transform: translateX(4px); }
+
+/* ─── PHILOSOPHY ─── */
+.philosophy {
+  background:
+    radial-gradient(ellipse 65% 55% at 100% 50%, rgba(155,173,142,0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 0% 20%, rgba(196,209,186,0.12) 0%, transparent 55%),
+    linear-gradient(175deg, #FAFAF7 0%, #F2EFE7 100%);
+  padding: 120px 56px 100px;
+  position: relative;
+}
+
+.phil-top {
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.phil-top-title {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(34px, 3.8vw, 54px);
+  line-height: 1.12;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  max-width: 580px;
+}
+.phil-top-hint {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-60);
+  max-width: 240px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* timeline */
+.phil-timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.phil-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(155,173,142,0.55) 0px,
+    rgba(155,173,142,0.55) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  height: 0;
+  z-index: 1;
+}
+.phil-line-dot {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 2px solid #F2EFE7;
+  box-shadow: 0 0 0 4px rgba(155,173,142,0.2);
+  z-index: 2;
+}
+
+.phil-row {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  align-items: center;
+  padding: 48px 0;
+  position: relative;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1);
+}
+.phil-row.in { opacity: 1; transform: translateY(0); }
+
+.phil-cell-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  grid-column: 1; grid-row: 1;
+  padding-right: 52px;
+}
+.phil-cell-mid { grid-column: 2; grid-row: 1; }
+.phil-cell-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  grid-column: 3; grid-row: 1;
+  padding-left: 52px;
+}
+
+.phil-num {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 16px;
+}
+.phil-title {
+  font-family: var(--font-d);
+  font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.phil-text {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-60);
+  max-width: 380px;
+}
+.phil-visual {
+  display: block;
+  width: 100%;
+}
+.phil-visual img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--r-xl);
+  display: block;
+}
+.phil-abstract {
+  width: 100%;
+  height: 260px;
+  border-radius: var(--r-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phil-sig-strip {
+  max-width: 1200px;
+  margin: 56px auto 0;
+  padding-top: 36px;
+  border-top: 1px solid var(--ink-12);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.phil-sig-avatar { width:44px; height:44px; border-radius:var(--r-full); overflow:hidden; flex-shrink:0; }
+.phil-sig-avatar img { width:100%; height:100%; object-fit:cover; }
+.phil-sig-name { font-family:var(--font-d); font-size:17px; font-weight:400; color:var(--ink); }
+.phil-sig-role { font-size:12px; font-weight:300; color:var(--ink-60); margin-top:2px; }
+
+/* ─── SOCIAL PROOF ─── */
+.social-proof {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(55,79,56,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 40% at 10% 15%, rgba(40,56,41,0.5) 0%, transparent 55%),
+    #1A1E1A;
+  padding: 120px 56px;
+}
+
+.sp-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sp-head {
+  margin-bottom: 64px;
+}
+
+.label-tag-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 20px;
+}
+.label-tag-light::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--sage);
+  flex-shrink: 0;
+}
+
+.sp-title {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(34px, 3.5vw, 50px);
+  color: var(--white);
+  line-height: 1.15;
+}
+
+.reviews-ticker-wrap {
+  overflow: hidden;
+  margin: 0 -56px 72px;
+  padding: 8px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.reviews-ticker {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  will-change: transform;
+}
+
+.review-card {
+  background: var(--white-08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--white-14);
+  border-radius: var(--r-xl);
+  padding: 36px 32px;
+  position: relative;
+  width: 380px;
+  flex-shrink: 0;
+  transition: transform 0.5s cubic-bezier(.4,0,.2,1), background 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.review-card:hover {
+  transform: scale(1.04);
+  background: rgba(255,255,255,0.13);
+  border-color: rgba(255,255,255,0.5);
+  box-shadow: 0 0 28px rgba(255,255,255,0.07), 0 12px 40px rgba(24,24,22,0.35);
+}
+
+.review-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  background: rgba(155, 173, 142, 0.15);
+  border: 1px solid rgba(155, 173, 142, 0.25);
+  padding: 5px 14px;
+  border-radius: var(--r-full);
+  margin-bottom: 24px;
+}
+
+.review-quote {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+
+.review-divider {
+  width: 32px;
+  height: 1px;
+  background: var(--sage);
+  margin-bottom: 20px;
+}
+
+.review-author {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+.review-origin {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--white-50);
+  margin-top: 3px;
+}
+
+.partners-row {
+  padding-top: 60px;
+  border-top: 1px solid var(--white-08);
+  text-align: center;
+}
+
+.partners-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--white-50);
+  margin-bottom: 36px;
+}
+
+.partners-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+
+.partner-name {
+  font-family: var(--font-d);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--white-25);
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.partner-name:hover { color: var(--white-50); }
+
+/* ─── CONTACT FORM ─── */
+.contact {
+  background:
+    radial-gradient(ellipse 55% 50% at 0% 100%, rgba(155,173,142,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 30% at 100% 0%, rgba(196,209,186,0.09) 0%, transparent 50%),
+    #F7F5EF;
+  padding: 140px 56px;
+}
+
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+.contact-left {}
+
+.contact-h2 {
+  font-family: var(--font-d);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.contact-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-60);
+  margin-bottom: 56px;
+}
+
+.contact-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info-item {}
+.contact-info-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 4px;
+}
+.contact-info-val {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+/* FORM */
+.contact-form {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  padding: 48px 44px;
+  box-shadow: 0 4px 60px rgba(24,24,22,0.06);
+}
+
+.form-title {
+  font-family: var(--font-d);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.form-sub {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-60);
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+/* Step indicator */
+.form-steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.form-step-dot {
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--ink-12);
+  flex: 1;
+  transition: background 0.4s;
+}
+.form-step-dot.active { background: var(--olive); }
+
+/* Step panels */
+.form-step-panel { display: none; }
+.form-step-panel.active { display: block; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-row.full { grid-template-columns: 1fr; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background: var(--cream);
+  border: 1px solid var(--ink-12);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  font-family: var(--font-b);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--olive);
+  box-shadow: 0 0 0 3px rgba(40,56,41,0.08);
+}
+.form-input::placeholder,
+.form-textarea::placeholder { color: var(--ink-30); }
+
+.form-textarea { resize: none; height: 110px; line-height: 1.6; }
+
+/* Segment pills */
+.segment-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.seg-pill {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1.5px solid var(--ink-12);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: all 0.25s;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-b);
+}
+.seg-pill:hover {
+  border-color: var(--olive);
+  background: rgba(40,56,41,0.04);
+}
+.seg-pill.selected {
+  border-color: var(--olive);
+  background: rgba(40,56,41,0.06);
+}
+
+.seg-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  background: var(--cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+.seg-pill.selected .seg-icon { background: var(--olive); }
+
+.seg-text {}
+.seg-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.seg-hint {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink-60);
+}
+
+/* Dynamic step 2 */
+.dynamic-fields {}
+
+.form-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  gap: 16px;
+}
+
+.btn-form-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--olive);
+  color: var(--white);
+  font-family: var(--font-b);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 15px 32px;
+  border-radius: var(--r-full);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  flex: 1;
+  justify-content: center;
+}
+.btn-form-next:hover { background: var(--olive-mid); transform: translateY(-1px); }
+.btn-form-next:disabled { opacity:0.45; cursor:not-allowed; transform:none; }
+
+.btn-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ink-60);
+  font-family: var(--font-b);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 15px 0;
+  border: none;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.btn-form-back:hover { color: var(--ink); }
+
+/* Success state */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 20px 0;
+}
+.form-success.show { display: block; }
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba(40,56,41,0.1);
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 26px;
+}
+.success-h {
+  font-family: var(--font-d);
+  font-size: 28px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.success-p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink-60);
+}
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(24,24,22,0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  padding: 52px 48px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 90svh;
+  overflow-y: auto;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  position: relative;
+}
+.modal-overlay.open .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 36px; height: 36px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--ink-12);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--ink-60);
+  transition: all 0.25s;
+}
+.modal-close:hover { background: var(--cream); color: var(--ink); }
+
+/* ─── FOOTER ─── */
+footer {
+  background:
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(40,56,41,0.35) 0%, transparent 55%),
+    #131613;
+  padding: 80px 56px 36px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 64px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--white-08);
+}
+
+.footer-logo {
+  font-family: var(--font-d);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  display: block;
+  margin-bottom: 18px;
+}
+.footer-tagline {
+  font-family: var(--font-d);
+  font-size: 15px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white-50);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.footer-col-h {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 22px;
+}
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:13px; }
+.footer-links a {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--white-50);
+  letter-spacing: 0.04em;
+  transition: color 0.25s;
+}
+.footer-links a:hover { color: var(--white); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-copy {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.06em;
+}
+
+/* ─── REVEAL ANIMATION ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(.4,0,.2,1), transform 0.9s cubic-bezier(.4,0,.2,1);
+}
+.reveal.in { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.24s; }
+.delay-3 { transition-delay: 0.38s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  #nav {
+    padding: 22px 32px;
+    grid-template-columns: 1fr auto;
+  }
+  #nav.scrolled { padding: 14px 32px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-btn { display: none; }
+
+  .hero-content { padding: 0 32px 64px; }
+  .hero-scroll-hint { right: 32px; }
+
+  .about { padding: 80px 32px; }
+  .about-inner { grid-template-columns:1fr; gap:48px; }
+  .about-floater { right:0; bottom:-16px; }
+  .about-img-frame img { height: 420px; }
+
+  .scenarios { padding: 80px 32px; }
+  .scenarios-head { flex-direction:column; align-items:flex-start; gap:16px; }
+  .scenarios-sub { text-align:left; max-width:100%; }
+  .scenarios-grid { grid-template-columns:1fr; gap:16px; }
+  .sc-card { height:420px; }
+  .sc-desc { max-height: 120px; opacity:1; }
+
+  .philosophy { padding: 80px 32px; }
+  .phil-top { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 48px; }
+  .phil-top-hint { text-align: left; max-width: 100%; }
+  .phil-line, .phil-line-dot { display: none; }
+  .phil-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px;
+    padding: 32px 0;
+    grid-template-columns: unset !important;
+  }
+  .phil-cell-left {
+    grid-column: unset !important;
+    grid-row: unset !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    width: 100%;
+  }
+  .phil-cell-right {
+    grid-column: unset !important;
+    grid-row: unset !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100%;
+  }
+  .phil-cell-mid { display: none !important; }
+  .phil-visual img { height: 240px; }
+  .phil-abstract { height: 240px; }
+
+  .social-proof { padding: 80px 32px; }
+  .reviews-grid { grid-template-columns:1fr; gap:16px; }
+
+  .contact { padding: 80px 32px; }
+  .contact-inner { grid-template-columns:1fr; gap:60px; }
+
+  footer { padding: 60px 32px 28px; }
+  .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+}
+
+@media (max-width: 640px) {
+  #nav {
+    padding: 18px 20px;
+    grid-template-columns: 1fr auto;
+  }
+  #nav.scrolled { padding: 12px 20px; }
+
+  .hero-content { padding: 0 20px 52px; }
+  .hero-h1 { font-size: clamp(36px, 10vw, 52px); }
+  .hero-h1-plain { font-size: clamp(36px, 10vw, 52px); }
+  .hero-scroll-hint { display: none; }
+
+  .about { padding: 72px 20px; }
+  .about-floater { position:relative; right:auto; bottom:auto; margin-top:20px; border-radius: var(--r-lg); }
+
+  .scenarios { padding: 72px 20px; }
+
+  .philosophy { padding: 56px 20px; }
+  .phil-visual img { height: 200px; }
+  .phil-abstract { height: 200px; }
+  .phil-row { padding: 24px 0; gap: 16px; }
+
+  footer { padding: 40px 20px 20px; }
+  .footer-top { grid-template-columns: 1fr; gap: 24px; margin-bottom: 28px; padding-bottom: 28px; }
+
+  .social-proof { padding: 72px 20px; }
+  .partners-logos { gap:32px; }
+
+  .contact { padding: 72px 20px; }
+  .contact-form { padding: 32px 24px; }
+
+  footer { padding: 48px 20px 20px; }
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 36px;
+    padding-bottom: 36px;
+  }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .footer-links { gap: 10px; }
+  .footer-tagline { margin-bottom: 16px; font-size: 13px; }
+
+  .form-row { grid-template-columns:1fr; }
+
+  .modal-box { padding: 36px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Verd</a>
+  <ul class="nav-links">
+    <li><a href="#scenarios">Services</a></li>
+    <li><a href="#philosophy">About</a></li>
+    <li><a href="#proof">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="openModal()">Begin with a conversation</button>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#scenarios" onclick="toggleMenu()">Services</a>
+  <a href="#philosophy" onclick="toggleMenu()">About</a>
+  <a href="#proof" onclick="toggleMenu()">Clients</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <button class="m-cta" onclick="toggleMenu(); openModal();">Begin with a conversation</button>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <video class="hero-video" id="heroVideo"
+    autoplay muted playsinline preload="auto"
+    src="https://res.cloudinary.com/dinmmpzcj/video/upload/v1775087172/untitled_Kling_3_sypfp8.webm">
+  </video>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Dubai Luxury Real Estate · Est. 2017</p>
+    <h1 class="hero-h1">The right home exists.</h1>
+    <p class="hero-h1-plain">Finding it requires taste,<br>not volume.</p>
+    <p class="hero-desc">A boutique consultancy guiding discerning clients to architectural residences where nature and design coexist. We work with few clients — so we can focus entirely on each one.</p>
+    <div class="hero-actions">
+      <button class="btn-cta" onclick="openModal()">Begin with a conversation</button>
+      <a href="#philosophy" class="btn-outline">Our story</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-col reveal">
+      <div class="about-img-frame">
+        <img src="https://res.cloudinary.com/dinmmpzcj/image/upload/v1775091957/Ultra-realistic_architectural_photography_202604020305_pxsvk4.jpg" alt="Luxury residence with living wall" loading="lazy">
+      </div>
+      <div class="about-floater">
+        <div class="about-floater-num">2012</div>
+        <div class="about-floater-label">First deal closed<br>in Dubai Marina</div>
+      </div>
+    </div>
+
+    <div class="about-text-col reveal delay-2">
+      <p class="label-tag">Who we are</p>
+      <h2 class="section-h2">We don't sell properties.<br>We find the right space<br>for the right life.</h2>
+      <p class="section-p">VERD is a boutique real estate consultancy in Dubai. We specialise in architecturally outstanding residences where living greenery is part of the design — not an afterthought. Our founder Oliver Hart spent years inside the development world before realising that buyers deserved a different kind of advisor. One who acts in their interest, not in the interest of a commission.</p>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Years in Dubai</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">$2.4B</div>
+          <div class="stat-label">Transactions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">97%</div>
+          <div class="stat-label">Client retention</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENARIOS ═══ -->
+<section class="scenarios" id="scenarios">
+  <div class="scenarios-head reveal">
+    <div>
+      <p class="label-tag-light">How we work</p>
+      <h2 class="section-h2-light">Which of these<br>sounds like you?</h2>
+    </div>
+    <p class="scenarios-sub">Three distinct paths. One guiding principle: finding exactly the right property for exactly the right person.</p>
+  </div>
+
+  <div class="scenarios-grid">
+    <div class="sc-card reveal delay-1" onclick="openModal('relocating')">
+      <div class="sc-card-bg" style="background-image:url('https://res.cloudinary.com/dinmmpzcj/image/upload/v1775090310/ChatGPT_Image_2_%D0%B0%D0%BF%D1%80._2026_%D0%B3._00_27_13_jtgfl9.jpg')"></div>
+      <div class="sc-card-overlay"></div>
+      <div class="sc-card-glass">Relocator</div>
+      <div class="sc-card-body">
+        <p class="sc-scenario">For those moving to Dubai</p>
+        <h3 class="sc-title">I'm relocating<br>to Dubai</h3>
+        <p class="sc-desc">You've decided on Dubai — now you need to find your place in it. We handle the complexity so you can focus on the life you're building. No pressure, no rush. Just a trusted guide who knows every neighbourhood intimately.</p>
+        <button class="sc-cta">Begin here</button>
+      </div>
+    </div>
+
+    <div class="sc-card reveal delay-2" onclick="openModal('investing')">
+      <div class="sc-card-bg" style="background-image:url('https://res.cloudinary.com/dinmmpzcj/image/upload/v1775091277/%D0%A1%D0%B4%D0%B5%D0%BB%D0%B0%D0%B9_%D1%8D%D1%82%D0%BE_%D1%84%D0%BE%D1%82%D0%BE_202604020253_cl47wn.jpg')"></div>
+      <div class="sc-card-overlay"></div>
+      <div class="sc-card-glass">Investor</div>
+      <div class="sc-card-body">
+        <p class="sc-scenario">For those building wealth</p>
+        <h3 class="sc-title">I'm looking<br>to invest</h3>
+        <p class="sc-desc">Dubai rewards the discerning investor. We identify opportunities with genuine long-term value — including off-market properties unavailable through traditional channels. We speak your language: ROI, capital growth, and risk.</p>
+        <button class="sc-cta">Begin here</button>
+      </div>
+    </div>
+
+    <div class="sc-card reveal delay-3" onclick="openModal('exceptional')">
+      <div class="sc-card-bg" style="background-image:url('https://res.cloudinary.com/dinmmpzcj/image/upload/v1775090313/A_photorealistic__low-angle_202604020053_gl3awo.jpg')"></div>
+      <div class="sc-card-overlay"></div>
+      <div class="sc-card-glass">Identity Buyer</div>
+      <div class="sc-card-body">
+        <p class="sc-scenario">For those who know the difference</p>
+        <h3 class="sc-title">I want something<br>truly exceptional</h3>
+        <p class="sc-desc">You've seen everything the market offers and nothing has felt right. That's because you're not looking for a property — you're looking for a home that reflects who you are. Those exist. We find them.</p>
+        <button class="sc-cta">Begin here</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHILOSOPHY ═══ -->
+<section class="philosophy" id="philosophy">
+
+  <div class="phil-top reveal">
+    <h2 class="phil-top-title">"Most agencies show you what's available. We show you what's right."</h2>
+    <p class="phil-top-hint">Four principles that define how we work.</p>
+  </div>
+
+  <div class="phil-timeline" id="philTimeline">
+    <div class="phil-line" id="philLine"></div>
+    <div class="phil-line-dot" id="philDot"></div>
+
+    <!-- ROW 1: text left, image right -->
+    <div class="phil-row" data-phil>
+      <div class="phil-cell-left">
+        <p class="phil-num">01 · Taste over volume</p>
+        <h3 class="phil-title">The right property<br>isn't the most<br>available one.</h3>
+        <p class="phil-text">We never show you a property because it's on our books. We show you a property because it's right for you. Sometimes that means three viewings over six months. Sometimes it means saying: wait.</p>
+      </div>
+      <div class="phil-cell-mid"></div>
+      <div class="phil-cell-right phil-visual">
+        <img src="https://res.cloudinary.com/dinmmpzcj/image/upload/v1775093619/A_curated__high-end_202604020318_y33e3w.jpg" alt="Architectural residence" loading="lazy">
+      </div>
+    </div>
+
+    <!-- ROW 2: image left, text right -->
+    <div class="phil-row" data-phil>
+      <div class="phil-cell-left phil-visual">
+        <img src="https://res.cloudinary.com/dinmmpzcj/image/upload/v1775093566/%D0%97%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8_%D0%B7%D0%B0%D0%B4%D0%BD%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD_202604020331_waozzj.jpg" alt="Nature and architecture" loading="lazy">
+      </div>
+      <div class="phil-cell-mid"></div>
+      <div class="phil-cell-right">
+        <p class="phil-num">02 · Genuine attention</p>
+        <h3 class="phil-title">Twelve clients.<br>Not twelve hundred.</h3>
+        <p class="phil-text">We take on a maximum of twelve active clients at any given time. This isn't a capacity constraint — it's a service standard. Every search is personal. Every recommendation is considered.</p>
+      </div>
+    </div>
+
+    <!-- ROW 3: text left, image right -->
+    <div class="phil-row" data-phil>
+      <div class="phil-cell-left">
+        <p class="phil-num">03 · The VERD Standard</p>
+        <h3 class="phil-title">Three criteria.<br>No exceptions.</h3>
+        <p class="phil-text">Architectural integrity, natural integration, long-term value. Every property we recommend must satisfy all three. Miss one — it doesn't make our list.</p>
+      </div>
+      <div class="phil-cell-mid"></div>
+      <div class="phil-cell-right phil-visual">
+        <img src="https://res.cloudinary.com/dinmmpzcj/image/upload/v1775094030/%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE_%D0%B7%D0%B0%D0%B4%D0%BD%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD_202604020339_mevfvz.jpg" alt="Interior detail" loading="lazy">
+      </div>
+    </div>
+
+    <!-- ROW 4: abstract left, text right -->
+    <div class="phil-row" data-phil>
+      <div class="phil-cell-left phil-visual">
+        <div class="phil-visual">
+          <img src="https://res.cloudinary.com/dinmmpzcj/image/upload/v1775094597/A_high-end__cinematic_202604020349_iwwxxx.jpg" alt="Partnership" loading="lazy">
+        </div>
+      </div>
+      <div class="phil-cell-mid"></div>
+      <div class="phil-cell-right">
+        <p class="phil-num">04 · Partnership, not transaction</p>
+        <h3 class="phil-title">We're not done when<br>the keys change hands.</h3>
+        <p class="phil-text">For investors, we manage the asset. For residents, we remain a trusted contact for market updates and everything in between. Many of our clients have been with us for over a decade.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="phil-sig-strip reveal">
+    <div class="phil-sig-avatar">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=85" alt="O. H." loading="lazy">
+    </div>
+    <div>
+      <div class="phil-sig-name">O. H.</div>
+      <div class="phil-sig-role">Founder & Principal Advisor, VERD</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══ SOCIAL PROOF ═══ -->
+<section class="social-proof" id="proof">
+  <div class="sp-inner">
+    <div class="sp-head reveal">
+      <p class="label-tag-light">Client stories</p>
+      <h2 class="sp-title">What our clients say<br>after the keys change hands.</h2>
+    </div>
+
+    <div class="reviews-ticker-wrap">
+      <div class="reviews-ticker" id="reviewsTicker">
+        <div class="review-card"><span class="review-tag">Relocator</span><blockquote class="review-quote">"VERD found us a home we didn't know we were looking for. No pressure, no wasted viewings. Just one conversation and three perfect options."</blockquote><div class="review-divider"></div><p class="review-author">James & Sophie H.</p><p class="review-origin">London → Palm Jumeirah, Dubai</p></div>
+        <div class="review-card"><span class="review-tag">Investor</span><blockquote class="review-quote">"Oliver's understanding of the market is genuinely exceptional. He brought me an off-market deal that has since appreciated 34% in eighteen months."</blockquote><div class="review-divider"></div><p class="review-author">Marcus W.</p><p class="review-origin">Frankfurt-based investor · 3 properties</p></div>
+        <div class="review-card"><span class="review-tag">Identity Buyer</span><blockquote class="review-quote">"I spent two years looking through traditional agents and found nothing. VERD understood what I wanted before I could articulate it myself. The result is extraordinary."</blockquote><div class="review-divider"></div><p class="review-author">Yuki T.</p><p class="review-origin">Tokyo → Emirates Hills, Dubai</p></div>
+        <div class="review-card"><span class="review-tag">Relocator</span><blockquote class="review-quote">"Moving to Dubai felt overwhelming until we spoke with VERD. Within three weeks we had signed on a villa that exceeded everything on our list."</blockquote><div class="review-divider"></div><p class="review-author">Anna & Tom B.</p><p class="review-origin">Stockholm → Dubai Hills Estate</p></div>
+        <div class="review-card"><span class="review-tag">Investor</span><blockquote class="review-quote">"What sets VERD apart is that Oliver thinks like an owner, not a broker. He talked me out of two deals before finding the one that was genuinely right."</blockquote><div class="review-divider"></div><p class="review-author">Hendrik V.</p><p class="review-origin">Amsterdam · Portfolio of 5 properties</p></div>
+        <div class="review-card"><span class="review-tag">Identity Buyer</span><blockquote class="review-quote">"The property VERD found for us doesn't appear in any public listing. That alone tells you everything about the kind of access they have."</blockquote><div class="review-divider"></div><p class="review-author">Layla & Rami K.</p><p class="review-origin">Beirut → Jumeirah Bay Island, Dubai</p></div>
+        <!-- duplicate for seamless loop -->
+        <div class="review-card"><span class="review-tag">Relocator</span><blockquote class="review-quote">"VERD found us a home we didn't know we were looking for. No pressure, no wasted viewings. Just one conversation and three perfect options."</blockquote><div class="review-divider"></div><p class="review-author">James & Sophie H.</p><p class="review-origin">London → Palm Jumeirah, Dubai</p></div>
+        <div class="review-card"><span class="review-tag">Investor</span><blockquote class="review-quote">"Oliver's understanding of the market is genuinely exceptional. He brought me an off-market deal that has since appreciated 34% in eighteen months."</blockquote><div class="review-divider"></div><p class="review-author">Marcus W.</p><p class="review-origin">Frankfurt-based investor · 3 properties</p></div>
+        <div class="review-card"><span class="review-tag">Identity Buyer</span><blockquote class="review-quote">"I spent two years looking through traditional agents and found nothing. VERD understood what I wanted before I could articulate it myself. The result is extraordinary."</blockquote><div class="review-divider"></div><p class="review-author">Yuki T.</p><p class="review-origin">Tokyo → Emirates Hills, Dubai</p></div>
+        <div class="review-card"><span class="review-tag">Relocator</span><blockquote class="review-quote">"Moving to Dubai felt overwhelming until we spoke with VERD. Within three weeks we had signed on a villa that exceeded everything on our list."</blockquote><div class="review-divider"></div><p class="review-author">Anna & Tom B.</p><p class="review-origin">Stockholm → Dubai Hills Estate</p></div>
+        <div class="review-card"><span class="review-tag">Investor</span><blockquote class="review-quote">"What sets VERD apart is that Oliver thinks like an owner, not a broker. He talked me out of two deals before finding the one that was genuinely right."</blockquote><div class="review-divider"></div><p class="review-author">Hendrik V.</p><p class="review-origin">Amsterdam · Portfolio of 5 properties</p></div>
+        <div class="review-card"><span class="review-tag">Identity Buyer</span><blockquote class="review-quote">"The property VERD found for us doesn't appear in any public listing. That alone tells you everything about the kind of access they have."</blockquote><div class="review-divider"></div><p class="review-author">Layla & Rami K.</p><p class="review-origin">Beirut → Jumeirah Bay Island, Dubai</p></div>
+      </div>
+    </div>
+
+    <div class="partners-row reveal">
+      <p class="partners-label">Trusted developer partners</p>
+      <div class="partners-logos">
+        <span class="partner-name">Emaar</span>
+        <span class="partner-name">Nakheel</span>
+        <span class="partner-name">Select Group</span>
+        <span class="partner-name">Damac</span>
+        <span class="partner-name">Aldar</span>
+        <span class="partner-name">Meraas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <p class="label-tag">Get in touch</p>
+      <h2 class="contact-h2">Every great home<br>begins with a<br>conversation.</h2>
+      <p class="contact-desc">Tell us about yourself and what you're looking for. We'll be in touch within 24 hours to arrange an introductory call — no obligation, no pressure.</p>
+      <div class="contact-info-row">
+        <div class="contact-info-item">
+          <p class="contact-info-label">Office</p>
+          <p class="contact-info-val">Dubai Marina, Dubai, UAE</p>
+        </div>
+        <div class="contact-info-item">
+          <p class="contact-info-label">Email</p>
+          <p class="contact-info-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="acc4c9c0c0c3ecdac9dec8dec9cdc0d8d582cfc3c1">[email&#160;protected]</a></p>
+        </div>
+        <div class="contact-info-item">
+          <p class="contact-info-label">Phone</p>
+          <p class="contact-info-val">+971 4 000 0000</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal delay-2">
+      <div class="contact-form" id="inlineForm">
+        <h3 class="form-title">Begin here.</h3>
+        <p class="form-sub">Two short steps — then we'll take it from there.</p>
+
+        <div class="form-steps">
+          <div class="form-step-dot active" id="dot1"></div>
+          <div class="form-step-dot" id="dot2"></div>
+        </div>
+
+        <!-- Step 1: Segment selection -->
+        <div class="form-step-panel active" id="step1">
+          <p class="form-label" style="margin-bottom:16px;">What brings you to VERD?</p>
+          <div class="segment-pills">
+            <button class="seg-pill" data-seg="relocating" onclick="selectSegment(this)">
+              <div class="seg-icon">🏡</div>
+              <div class="seg-text">
+                <div class="seg-title">I'm relocating to Dubai</div>
+                <div class="seg-hint">Finding a home to live in</div>
+              </div>
+            </button>
+            <button class="seg-pill" data-seg="investing" onclick="selectSegment(this)">
+              <div class="seg-icon">📈</div>
+              <div class="seg-text">
+                <div class="seg-title">I'm looking to invest</div>
+                <div class="seg-hint">Capital growth & rental yield</div>
+              </div>
+            </button>
+            <button class="seg-pill" data-seg="exceptional" onclick="selectSegment(this)">
+              <div class="seg-icon">✦</div>
+              <div class="seg-text">
+                <div class="seg-title">I want something exceptional</div>
+                <div class="seg-hint">A home that reflects who I am</div>
+              </div>
+            </button>
+          </div>
+          <div class="form-nav">
+            <button class="btn-form-next" id="nextBtn1" onclick="goStep(2)" disabled>Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Dynamic details -->
+        <div class="form-step-panel" id="step2">
+          <div class="dynamic-fields" id="dynamicFields"></div>
+          <div class="form-nav">
+            <button class="btn-form-back" onclick="goStep(1)">← Back</button>
+            <button class="btn-form-next" onclick="submitForm()">Send →</button>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✓</div>
+          <h4 class="success-h">We'll be in touch.</h4>
+          <p class="success-p">Thank you for reaching out. Oliver or a senior member of the VERD team will contact you within 24 hours to arrange an introductory conversation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">Verd</a>
+      <p class="footer-tagline">Where architecture<br>meets nature.</p>
+    </div>
+    <div>
+      <p class="footer-col-h">Properties</p>
+      <ul class="footer-links">
+        <li><a href="#">Palm Jumeirah</a></li>
+        <li><a href="#">Downtown Dubai</a></li>
+        <li><a href="#">Emirates Hills</a></li>
+        <li><a href="#">Dubai Hills Estate</a></li>
+        <li><a href="#">Off-Market</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-h">Company</p>
+      <ul class="footer-links">
+        <li><a href="#">About Oliver</a></li>
+        <li><a href="#">The Verd Standard</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-h">Connect</p>
+      <ul class="footer-links">
+        <li><a href="#"><span class="__cf_email__" data-cfemail="abc3cec7c7c4ebddced9cfd9cecac7dfd285c8c4c6">[email&#160;protected]</span></a></li>
+        <li><a href="#">+971 4 000 0000</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Verd Real Estate Consultancy LLC. All rights reserved.</p>
+    <p class="footer-copy">Privacy Policy · Terms of Use</p>
+  </div>
+</footer>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 class="form-title">Begin with a conversation.</h3>
+    <p class="form-sub">Tell us about yourself — we'll come back to you within 24 hours.</p>
+
+    <div class="form-steps">
+      <div class="form-step-dot active" id="mdot1"></div>
+      <div class="form-step-dot" id="mdot2"></div>
+    </div>
+
+    <div class="form-step-panel active" id="mstep1">
+      <p class="form-label" style="margin-bottom:16px;">What brings you to VERD?</p>
+      <div class="segment-pills">
+        <button class="seg-pill" data-seg="relocating" onclick="selectSegmentModal(this)">
+          <div class="seg-icon">🏡</div>
+          <div class="seg-text">
+            <div class="seg-title">I'm relocating to Dubai</div>
+            <div class="seg-hint">Finding a home to live in</div>
+          </div>
+        </button>
+        <button class="seg-pill" data-seg="investing" onclick="selectSegmentModal(this)">
+          <div class="seg-icon">📈</div>
+          <div class="seg-text">
+            <div class="seg-title">I'm looking to invest</div>
+            <div class="seg-hint">Capital growth & rental yield</div>
+          </div>
+        </button>
+        <button class="seg-pill" data-seg="exceptional" onclick="selectSegmentModal(this)">
+          <div class="seg-icon">✦</div>
+          <div class="seg-text">
+            <div class="seg-title">I want something exceptional</div>
+            <div class="seg-hint">A home that reflects who I am</div>
+          </div>
+        </button>
+      </div>
+      <div class="form-nav">
+        <button class="btn-form-next" id="mnextBtn" onclick="goModalStep(2)" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <div class="form-step-panel" id="mstep2">
+      <div class="dynamic-fields" id="mDynamicFields"></div>
+      <div class="form-nav">
+        <button class="btn-form-back" onclick="goModalStep(1)">← Back</button>
+        <button class="btn-form-next" onclick="submitModalForm()">Send →</button>
+      </div>
+    </div>
+
+    <div class="form-success" id="mFormSuccess">
+      <div class="success-icon">✓</div>
+      <h4 class="success-h">We'll be in touch.</h4>
+      <p class="success-p">Thank you. A member of the VERD team will reach out within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ─── VH FIX ───
+(function() {
+  function setVh() {
+    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--vh', h + 'px');
+  }
+  setVh();
+  window.addEventListener('resize', setVh);
+})();
+
+// ─── HERO VIDEO — play once, replay only after scrolling away and back ───
+(function() {
+  const video = document.getElementById('heroVideo');
+  if (!video) return;
+
+  let didEnd = false;
+  let hasScrolledAway = false; // user must scroll down first before replay works
+
+  video.addEventListener('ended', () => {
+    didEnd = true;
+    video.pause();
+  });
+
+  window.addEventListener('scroll', () => {
+    // mark that user has scrolled away from top
+    if (window.scrollY > 200) hasScrolledAway = true;
+
+    // replay only if: video ended + user scrolled away + now back at top
+    if (didEnd && hasScrolledAway && window.scrollY < 60) {
+      didEnd = false;
+      hasScrolledAway = false;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  }, { passive: true });
+})();
+
+// ─── TICKER ───
+(function() {
+  const wrap  = document.querySelector('.reviews-ticker-wrap');
+  const track = document.getElementById('reviewsTicker');
+  if (!track || !wrap) return;
+  const SPEED_NORMAL = 0.55, SPEED_SLOW = 0.22, EASE = 0.06;
+  let cur = SPEED_NORMAL, tar = SPEED_NORMAL, x = 0, halfW = 0;
+  function measure() { halfW = track.scrollWidth / 2; }
+  measure();
+  window.addEventListener('resize', measure);
+  wrap.addEventListener('mouseenter', () => { tar = SPEED_SLOW; });
+  wrap.addEventListener('mouseleave', () => { tar = SPEED_NORMAL; });
+  track.querySelectorAll('.review-card').forEach(c => {
+    c.addEventListener('mouseenter', () => { tar = SPEED_SLOW; });
+    c.addEventListener('mouseleave', () => { tar = SPEED_NORMAL; });
+  });
+  (function tick() {
+    requestAnimationFrame(tick);
+    cur += (tar - cur) * EASE;
+    x -= cur;
+    if (x <= -halfW) x += halfW;
+    track.style.transform = `translateX(${x}px)`;
+  })();
+})();
+
+// ─── PHILOSOPHY TIMELINE ───
+(function() {
+  const timeline = document.getElementById('philTimeline');
+  const line     = document.getElementById('philLine');
+  const dot      = document.getElementById('philDot');
+  const rows     = document.querySelectorAll('[data-phil]');
+  if (!timeline || !line) return;
+
+  let raf = false;
+  function update() {
+    raf = false;
+    const rect  = timeline.getBoundingClientRect();
+    const total = timeline.offsetHeight;
+    const scrolled = Math.max(0, window.innerHeight * 0.5 - rect.top);
+    const lineH    = Math.min(scrolled, total);
+    line.style.height = lineH + 'px';
+    dot.style.top     = lineH + 'px';
+    rows.forEach(row => {
+      if (row.getBoundingClientRect().top < window.innerHeight * 0.82) {
+        row.classList.add('in');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!raf) { raf = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
+
+// ─── NAV ───
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── REVEAL ───
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ─── MODAL ───
+let modalSegment = null;
+
+function openModal(seg) {
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (seg) {
+    const pill = document.querySelector(`#mstep1 .seg-pill[data-seg="${seg}"]`);
+    if (pill) selectSegmentModal(pill);
+  }
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// ─── SEGMENT SELECTION (inline form) ───
+let inlineSegment = null;
+
+function selectSegment(el) {
+  document.querySelectorAll('#step1 .seg-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  inlineSegment = el.dataset.seg;
+  document.getElementById('nextBtn1').disabled = false;
+}
+
+function goStep(n) {
+  document.querySelectorAll('#inlineForm .form-step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  document.getElementById('dot1').classList.toggle('active', n >= 1);
+  document.getElementById('dot2').classList.toggle('active', n >= 2);
+  if (n === 2) buildDynamicFields('dynamicFields', inlineSegment);
+}
+
+function buildDynamicFields(containerId, seg) {
+  const c = document.getElementById(containerId);
+  const configs = {
+    relocating: `
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First name</label><input class="form-input" type="text" placeholder="James"></div>
+        <div class="form-group"><label class="form-label">Last name</label><input class="form-input" type="text" placeholder="Hart"></div>
+      </div>
+      <div class="form-row full"><div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="james@email.com"></div></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Moving timeline</label>
+          <select class="form-select"><option value="">Select...</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Budget range</label>
+          <select class="form-select"><option value="">Select...</option><option>AED 3–7M</option><option>AED 7–15M</option><option>AED 15–30M</option><option>AED 30M+</option></select>
+        </div>
+      </div>
+      <div class="form-row full"><div class="form-group"><label class="form-label">What matters most to you in a home?</label><textarea class="form-textarea" placeholder="Tell us about your ideal space, neighbourhood preferences, lifestyle..."></textarea></div></div>`,
+    investing: `
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First name</label><input class="form-input" type="text" placeholder="Marcus"></div>
+        <div class="form-group"><label class="form-label">Last name</label><input class="form-input" type="text" placeholder="Weber"></div>
+      </div>
+      <div class="form-row full"><div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="marcus@email.com"></div></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Investment budget</label>
+          <select class="form-select"><option value="">Select...</option><option>AED 3–7M</option><option>AED 7–15M</option><option>AED 15–30M</option><option>AED 30M+</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Primary goal</label>
+          <select class="form-select"><option value="">Select...</option><option>Capital appreciation</option><option>Rental yield</option><option>Both equally</option></select>
+        </div>
+      </div>
+      <div class="form-row full"><div class="form-group"><label class="form-label">How many properties do you currently own in Dubai?</label>
+        <select class="form-select"><option value="">Select...</option><option>None — first time</option><option>1</option><option>2–4</option><option>5+</option></select>
+      </div></div>`,
+    exceptional: `
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First name</label><input class="form-input" type="text" placeholder="Yuki"></div>
+        <div class="form-group"><label class="form-label">Last name</label><input class="form-input" type="text" placeholder="Tanaka"></div>
+      </div>
+      <div class="form-row full"><div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="yuki@email.com"></div></div>
+      <div class="form-row full">
+        <div class="form-group"><label class="form-label">Budget (approximate)</label>
+          <select class="form-select"><option value="">Select...</option><option>AED 10–20M</option><option>AED 20–40M</option><option>AED 40M+</option><option>I'd prefer to discuss</option></select>
+        </div>
+      </div>
+      <div class="form-row full"><div class="form-group"><label class="form-label">Describe your ideal home — as vaguely or specifically as you like</label><textarea class="form-textarea" placeholder="I've always imagined something with..."></textarea></div></div>`
+  };
+  c.innerHTML = configs[seg] || configs.relocating;
+}
+
+// ─── GOOGLE SHEETS INTEGRATION ───
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyRi15aqUYiWKA_FBYfuyZCr3-zC2NZHnp2jz1olW4btqKlGxrz2Ne-W2OgKxhHHSyW/exec';
+
+function collectFormData(containerId, segment) {
+  const c = document.getElementById(containerId);
+  const firstName = c.querySelector('input[type="text"]')?.value.trim() || '';
+  const allTextInputs = c.querySelectorAll('input[type="text"]');
+  const lastName = allTextInputs[1]?.value.trim() || '';
+  const email = c.querySelector('input[type="email"]')?.value.trim() || '';
+  const selects = c.querySelectorAll('select');
+  const textarea = c.querySelector('textarea');
+  const field1 = selects[0]?.value || '';
+  const field2 = selects[1]?.value || '';
+  let message = textarea?.value.trim() || '';
+  if (segment === 'investing' && selects[2]?.value) {
+    message = 'Properties in Dubai: ' + selects[2].value;
+  }
+  return { segment, firstName, lastName, email, field1, field2, message };
+}
+
+async function sendToSheets(data) {
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(data)
+    });
+  } catch(e) {
+    console.error('Sheets error:', e);
+  }
+}
+
+function submitForm() {
+  const data = collectFormData('dynamicFields', inlineSegment);
+  sendToSheets(data);
+  document.querySelectorAll('#inlineForm .form-step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('formSuccess').classList.add('show');
+  document.getElementById('dot1').classList.add('active');
+  document.getElementById('dot2').classList.add('active');
+}
+
+// ─── MODAL FORM ───
+function selectSegmentModal(el) {
+  document.querySelectorAll('#mstep1 .seg-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  modalSegment = el.dataset.seg;
+  document.getElementById('mnextBtn').disabled = false;
+}
+
+function goModalStep(n) {
+  document.querySelectorAll('.modal-box .form-step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('mstep' + n).classList.add('active');
+  document.getElementById('mdot1').classList.toggle('active', n >= 1);
+  document.getElementById('mdot2').classList.toggle('active', n >= 2);
+  if (n === 2) buildDynamicFields('mDynamicFields', modalSegment);
+}
+
+function submitModalForm() {
+  const data = collectFormData('mDynamicFields', modalSegment);
+  sendToSheets(data);
+  document.querySelectorAll('.modal-box .form-step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('mFormSuccess').classList.add('show');
+}
+
+// ─── KEYBOARD CLOSE ───
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
